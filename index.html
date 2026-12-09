@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 竞赛资源库 · 启明AI社</title>
+<meta name="description" content="面向大学生的 AI 技术类竞赛与 AIGC 创作大赛清单，每周更新。">
+<style>
+:root{
+  --bg:#f6f7f9; --card:#fff; --ink:#1b1f24; --muted:#5d6670; --line:#e3e6ea; --accent:#3b5bdb; --accent-soft:#e7ecff;
+  --ok:#1f8a4c; --ok-soft:#e3f5ea; --soon:#1c6fd1; --soon-soft:#e2eefc; --end:#6b7280; --end-soft:#eef0f2; --warn:#a15c00; --warn-soft:#fdf0db;
+  --shadow:0 1px 2px rgba(0,0,0,.04),0 2px 8px rgba(0,0,0,.04);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#111418; --card:#1a1e24; --ink:#e6e8eb; --muted:#9aa3ad; --line:#2b3139; --accent:#8ea2ff; --accent-soft:#232b4a;
+    --ok:#5fd08f; --ok-soft:#173326; --soon:#78b2ff; --soon-soft:#16283f; --end:#a0a7b0; --end-soft:#23272d; --warn:#f0b35a; --warn-soft:#382a14;
+    --shadow:none; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111418; --card:#1a1e24; --ink:#e6e8eb; --muted:#9aa3ad; --line:#2b3139; --accent:#8ea2ff; --accent-soft:#232b4a;
+  --ok:#5fd08f; --ok-soft:#173326; --soon:#78b2ff; --soon-soft:#16283f; --end:#a0a7b0; --end-soft:#23272d; --warn:#f0b35a; --warn-soft:#382a14;
+  --shadow:none; color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 "PingFang SC","Microsoft YaHei","Noto Sans CJK SC","Source Han Sans SC",system-ui,sans-serif}
+a{color:var(--accent);text-decoration:none} a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+header{padding:40px 0 20px}
+header .tag{display:inline-block;font-size:13px;color:var(--accent);background:var(--accent-soft);padding:2px 10px;border-radius:99px}
+h1{font-size:30px;line-height:1.25;margin:12px 0 8px;letter-spacing:.02em}
+.lead{color:var(--muted);margin:0;max-width:44em}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin:20px 0 0}
+.stats b{display:block;font-size:24px;line-height:1.2}
+.stats span{font-size:13px;color:var(--muted)}
+h2{font-size:19px;margin:34px 0 12px}
+h2 small{font-weight:normal;color:var(--muted);font-size:13px;margin-left:6px}
+.hot{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.hot a.h{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);box-shadow:var(--shadow)}
+.hot a.h:hover{border-color:var(--accent);text-decoration:none}
+.hot .t{font-weight:600;margin:6px 0 4px;line-height:1.4}
+.hot .w{font-size:13px;color:var(--muted)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0;border-bottom:1px solid var(--line)}
+.bar input{width:100%;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:9px 12px;outline:none}
+.bar input:focus{border-color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips button{font:inherit;font-size:13px;color:var(--muted);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px 11px;cursor:pointer}
+.chips button[aria-pressed="true"]{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+.chips .sep{width:1px;background:var(--line);margin:2px 4px}
+.count{font-size:13px;color:var(--muted);margin:12px 0 8px}
+.list{display:grid;gap:10px;padding-bottom:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+.c .top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.c .id{font:12px/1 ui-monospace,Consolas,monospace;color:var(--muted)}
+.c .name{font-weight:600;font-size:16px;flex:1 1 260px;line-height:1.4}
+.c .org{font-size:13px;color:var(--muted);margin:2px 0 6px}
+.c .ai{margin:0 0 8px}
+.c dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:2px 18px;margin:0;font-size:13.5px}
+.c dt{color:var(--muted);display:inline} .c dt::after{content:"："}
+.c dd{display:inline;margin:0}
+.c dl div{min-width:0;overflow-wrap:anywhere}
+.c .note{font-size:13.5px;margin-top:6px;color:var(--ink)}
+.c .foot{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--muted);margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.b{display:inline-block;font-size:12px;line-height:1.5;padding:0 8px;border-radius:99px;white-space:nowrap}
+.s-征集中{color:var(--ok);background:var(--ok-soft)}
+.s-即将开始{color:var(--soon);background:var(--soon-soft)}
+.s-已结束·待下届{color:var(--end);background:var(--end-soft)}
+.s-待核实{color:var(--warn);background:var(--warn-soft)}
+.cat{color:var(--muted);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+footer{border-top:1px solid var(--line);margin-top:24px;padding:20px 0 40px;font-size:13px;color:var(--muted)}
+footer p{margin:4px 0}
+.theme{float:right;font:inherit;font-size:13px;color:var(--muted);background:none;border:1px solid var(--line);border-radius:8px;padding:2px 10px;cursor:pointer}
+@media (max-width:560px){h1{font-size:24px} header{padding-top:24px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <button class="theme" id="theme" type="button">切换深浅色</button>
+    <span class="tag">启明AI社 · 技术部</span>
+    <h1>AI 竞赛资源库</h1>
+    <p class="lead">面向大学生的 AI 技术类竞赛和 AIGC 创作大赛。学科竞赛、北京地区赛事、企业平台赛、AIGC 创作四类，每周更新一次。</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <section>
+    <h2>现在能报 / 即将开始<small>状态为「征集中」或「即将开始」</small></h2>
+    <div class="hot" id="hot"></div>
+  </section>
+
+  <section>
+    <h2 id="all">全部比赛</h2>
+    <div class="bar">
+      <input id="q" type="search" placeholder="搜索比赛名称、主办方、关键词（如 智能体、短片、Kaggle）" aria-label="搜索">
+      <div class="chips" id="cats"></div>
+      <div class="chips" id="sts"></div>
+      <div class="chips" id="fits"></div>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+  </section>
+
+  <footer>
+    <p id="upd"></p>
+    <p>信息由启明AI社技术部借助 AI 辅助检索整理，日期和规则以各赛事官方通知为准；标「待核实」的条目尚未找到官方来源。</p>
+    <p>「在榜」指是否列入全国普通高校大学生竞赛榜单目录，仅供参考，以所在学校的认定为准。</p>
+    <p>发现新比赛或信息有误，欢迎联系启明AI社技术部。</p>
+  </footer>
+</div>
+<script src="data.js"></script>
+<script>
+(function(){
+  var D = window.COMP_DATA || {rows:[], updated:""};
+  var rows = D.rows;
+  var CATS = ["学科竞赛","北京地区","企业与平台技术赛","AIGC创作"];
+  var STS = ["征集中","即将开始","已结束·待下届","待核实"];
+  var ORDER = {"征集中":0,"即将开始":1,"待核实":2,"已结束·待下届":3};
+  var state = {q:"", cat:"", st:"", fit:""};
+
+  function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+  function linkify(s){
+    s = s || "";
+    var m = s.match(/^(https?:\/\/\S+|[a-z0-9-]+(\.[a-z0-9-]+)+(\/[^\s（(]*)?)(.*)$/i);
+    if(!m) return esc(s);
+    var url = /^https?:/i.test(m[1]) ? m[1] : "https://" + m[1];
+    return '<a href="'+esc(url)+'" target="_blank" rel="noopener">'+esc(m[1])+'</a>'+esc(m[4]);
+  }
+  function src(s){
+    if(/^https?:\/\//.test(s||"")) return '<a href="'+esc(s)+'" target="_blank" rel="noopener">来源</a>';
+    return esc(s ? "来源：" + s : "");
+  }
+  function badge(st){return '<span class="b s-'+esc(st)+'">'+esc(st)+'</span>';}
+  function sortRows(a){return a.slice().sort(function(x,y){return (ORDER[x["当前状态"]]-ORDER[y["当前状态"]]) || x["编号"].localeCompare(y["编号"]);});}
+
+  // 统计
+  var hotRows = rows.filter(function(r){return r["当前状态"]==="征集中"||r["当前状态"]==="即将开始";});
+  var stats = [[rows.length,"收录比赛"],[hotRows.length,"现在能报 / 即将开始"]].concat(CATS.map(function(c){
+    return [rows.filter(function(r){return r["大类"]===c;}).length, c];
+  }));
+  document.getElementById("stats").innerHTML = stats.map(function(s){return '<div><b>'+s[0]+'</b><span>'+esc(s[1])+'</span></div>';}).join("");
+  document.getElementById("upd").textContent = D.updated ? "最近更新：" + D.updated : "";
+
+  // 热门
+  document.getElementById("hot").innerHTML = sortRows(hotRows).map(function(r){
+    return '<a class="h" href="#'+esc(r["编号"])+'">'+badge(r["当前状态"])+
+      '<div class="t">'+esc(r["名称"])+'</div><div class="w">'+esc(r["往年时间"])+'</div></a>';
+  }).join("") || '<div class="empty">暂时没有</div>';
+
+  // 筛选
+  var fits = [];
+  rows.forEach(function(r){var f=r["适合谁"]; if(f && fits.indexOf(f)<0) fits.push(f);});
+  function chips(el, key, opts, allLabel){
+    var box = document.getElementById(el);
+    box.innerHTML = ['<button type="button" data-v="">'+allLabel+'</button>'].concat(opts.map(function(o){
+      return '<button type="button" data-v="'+esc(o)+'">'+esc(o)+'</button>';})).join("");
+    box.addEventListener("click", function(e){
+      var b = e.target.closest("button"); if(!b) return;
+      state[key] = b.getAttribute("data-v"); paint(box, key); render();
+    });
+    paint(box, key);
+  }
+  function paint(box, key){
+    Array.prototype.forEach.call(box.querySelectorAll("button"), function(b){
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-v")===state[key]));
+    });
+  }
+  chips("cats","cat",CATS,"全部大类");
+  chips("sts","st",STS,"全部状态");
+  chips("fits","fit",fits,"适合所有人");
+
+  var qEl = document.getElementById("q");
+  qEl.addEventListener("input", function(){state.q = qEl.value.trim().toLowerCase(); render();});
+
+  function card(r){
+    var fields = [["参赛对象",r["参赛对象"]],["组队",r["组队"]],["时间",r["往年时间"]],["适合谁",r["适合谁"]],["在榜",r["在榜"]]];
+    return '<article class="c" id="'+esc(r["编号"])+'"><div class="top"><span class="id">'+esc(r["编号"])+'</span>'+
+      '<span class="name">'+esc(r["名称"])+'</span>'+badge(r["当前状态"])+'<span class="b cat">'+esc(r["大类"])+'</span></div>'+
+      '<div class="org">'+esc(r["主办/平台"])+'</div>'+
+      '<p class="ai">'+esc(r["AI相关内容"])+'</p>'+
+      '<dl>'+fields.filter(function(f){return f[1];}).map(function(f){return '<div><dt>'+f[0]+'</dt><dd>'+esc(f[1])+'</dd></div>';}).join("")+
+      '<div><dt>入口</dt><dd>'+linkify(r["入口"])+'</dd></div></dl>'+
+      (r["备注"] ? '<div class="note">备注：'+esc(r["备注"])+'</div>' : '')+
+      '<div class="foot"><span>'+src(r["来源"])+'</span><span>核实：'+esc(r["核实"])+'</span></div></article>';
+  }
+  function render(){
+    var q = state.q;
+    var out = sortRows(rows).filter(function(r){
+      if(state.cat && r["大类"]!==state.cat) return false;
+      if(state.st && r["当前状态"]!==state.st) return false;
+      if(state.fit && r["适合谁"]!==state.fit) return false;
+      if(q){
+        var hay = [r["编号"],r["名称"],r["主办/平台"],r["AI相关内容"],r["参赛对象"],r["备注"],r["适合谁"]].join(" ").toLowerCase();
+        if(hay.indexOf(q)<0) return false;
+      }
+      return true;
+    });
+    document.getElementById("count").textContent = "共 " + out.length + " 项";
+    document.getElementById("list").innerHTML = out.map(card).join("") || '<div class="empty">没有符合条件的比赛</div>';
+  }
+  render();
+
+  // 深浅色
+  var root = document.documentElement, KEY = "qm-theme";
+  try{ var saved = localStorage.getItem(KEY); if(saved) root.setAttribute("data-theme", saved); }catch(e){}
+  document.getElementById("theme").addEventListener("click", function(){
+    var dark = root.getAttribute("data-theme") ? root.getAttribute("data-theme")==="dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try{ localStorage.setItem(KEY, next); }catch(e){}
+  });
+
+  // 带锚点打开时，滚到对应卡片
+  if(location.hash){ var el = document.getElementById(decodeURIComponent(location.hash.slice(1))); if(el) el.scrollIntoView(); }
+})();
+</script>
+</body>
+</html>

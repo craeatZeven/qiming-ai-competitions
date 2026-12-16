@@ -135,6 +135,15 @@ footer p{margin:4px 0}
   var CATS = ["学科竞赛","北京地区","企业与平台技术赛","AIGC创作"];
   var STS = ["征集中","即将开始","已结束·待下届","待核实"];
   var ORDER = {"征集中":0,"即将开始":1,"待核实":2,"已结束·待下届":3};
+  function baseSt(st){
+    st = String(st||"");
+    if(st.indexOf("征集中")===0) return "征集中";
+    if(st.indexOf("即将开始")===0) return "即将开始";
+    if(st.indexOf("待核实")===0) return "待核实";
+    if(st.indexOf("已结束")===0 || st.indexOf("已截止")>=0 || st.indexOf("报名已截止")===0) return "已结束·待下届";
+    if(st.indexOf("进行中")===0) return "即将开始";
+    return st;
+  }
   var state = {q:"", cat:"", st:"", fit:""};
 
   function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -149,11 +158,11 @@ footer p{margin:4px 0}
     if(/^https?:\/\//.test(s||"")) return '<a href="'+esc(s)+'" target="_blank" rel="noopener">来源</a>';
     return esc(s ? "来源：" + s : "");
   }
-  function badge(st){return '<span class="b s-'+esc(st)+'">'+esc(st)+'</span>';}
-  function sortRows(a){return a.slice().sort(function(x,y){return (ORDER[x["当前状态"]]-ORDER[y["当前状态"]]) || x["编号"].localeCompare(y["编号"]);});}
+  function badge(st){return '<span class="b s-'+esc(baseSt(st))+'">'+esc(st)+'</span>';}
+  function sortRows(a){return a.slice().sort(function(x,y){var ox=ORDER[baseSt(x["当前状态"])],oy=ORDER[baseSt(y["当前状态"])]; if(ox===undefined)ox=2; if(oy===undefined)oy=2; return (ox-oy) || x["编号"].localeCompare(y["编号"]);});}
 
   // 统计
-  var hotRows = rows.filter(function(r){return r["当前状态"]==="征集中"||r["当前状态"]==="即将开始";});
+  var hotRows = rows.filter(function(r){var s=String(r["当前状态"]||""); return s.indexOf("征集中")===0||s.indexOf("即将开始")===0;});
   var stats = [[rows.length,"收录比赛"],[hotRows.length,"现在能报 / 即将开始"]].concat(CATS.map(function(c){
     return [rows.filter(function(r){return r["大类"]===c;}).length, c];
   }));
@@ -206,7 +215,7 @@ footer p{margin:4px 0}
     var q = state.q;
     var out = sortRows(rows).filter(function(r){
       if(state.cat && r["大类"]!==state.cat) return false;
-      if(state.st && r["当前状态"]!==state.st) return false;
+      if(state.st && baseSt(r["当前状态"])!==state.st) return false;
       if(state.fit && r["适合谁"]!==state.fit) return false;
       if(q){
         var hay = [r["编号"],r["名称"],r["主办/平台"],r["AI相关内容"],r["参赛对象"],r["备注"],r["适合谁"]].join(" ").toLowerCase();

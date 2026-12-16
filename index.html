@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>AI 竞赛资源库 · 启明AI社</title>
-<meta name="description" content="北京理工大学启明AI社技术部维护的大学生 AI 技术类竞赛与 AIGC 创作大赛目录，按大一新手友好度与截止紧迫度排序，每周更新。">
+<meta name="description" content="北京理工大学启明AI社技术部维护的大学生 AI 竞赛与 AIGC 创作大赛目录，按难度等级、内容方向与截稿紧迫度编排，每周核实官网更新。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='6' fill='%23f2eadb'/%3E%3Crect x='4' y='4' width='28' height='28' rx='3' fill='none' stroke='%23a63226' stroke-width='2.2'/%3E%3Ctext x='18' y='24' text-anchor='middle' font-size='18' font-weight='700' font-family='serif' fill='%23a63226'%3E%E5%90%AF%3C/text%3E%3C/svg%3E">
 <style>
 /* ==========================================================================
@@ -73,6 +73,7 @@
   --inv-rule-strong: oklch(0.94 0.014 84 / 0.34);
   --inv-cinnabar: oklch(0.715 0.165 28);
   --inv-cinnabar-fill: oklch(0.515 0.168 26);
+  --inv-cinnabar-bg: oklch(0.715 0.165 28 / 0.18);
   --inv-indigo: oklch(0.790 0.078 228);
   --inv-indigo-bg: oklch(0.790 0.078 228 / 0.16);
 
@@ -129,6 +130,7 @@
     --inv-rule-strong: oklch(0.94 0.014 84 / 0.30);
     --inv-cinnabar: oklch(0.735 0.162 28);
     --inv-cinnabar-fill: oklch(0.560 0.165 26);
+    --inv-cinnabar-bg: oklch(0.735 0.162 28 / 0.18);
     --inv-indigo: oklch(0.790 0.078 228);
     --inv-indigo-bg: oklch(0.790 0.078 228 / 0.16);
 
@@ -176,6 +178,7 @@
   --inv-rule-strong: oklch(0.94 0.014 84 / 0.30);
   --inv-cinnabar: oklch(0.735 0.162 28);
   --inv-cinnabar-fill: oklch(0.560 0.165 26);
+  --inv-cinnabar-bg: oklch(0.735 0.162 28 / 0.18);
   --inv-indigo: oklch(0.790 0.078 228);
   --inv-indigo-bg: oklch(0.790 0.078 228 / 0.16);
 
@@ -409,7 +412,7 @@ button { font: inherit; color: inherit; }
 
 .hero-lead {
   margin-top: 14px;
-  max-width: 36em;
+  max-width: 38em;
   color: var(--ink-2);
   font-size: var(--t-base);
   line-height: 1.82;
@@ -467,7 +470,7 @@ button { font: inherit; color: inherit; }
   text-decoration: none;
 }
 
-/* 宋刻四周双边统计台账 */
+/* 宋刻四周双边统计台账（含 L1/L2/L3 难度构成条） */
 .folio-ledger {
   min-width: 0;
   border: 1.5px solid var(--ink);
@@ -523,13 +526,13 @@ button { font: inherit; color: inherit; }
 }
 .stat-cell.is-hi .k,
 .stat-cell.is-hi .v { color: var(--cinnabar); }
-.stat-cell.is-fresh .v { color: var(--indigo); }
+.stat-cell.is-indigo .v { color: var(--indigo); }
 
-.prio-bar-wrap {
+.dist-bar-wrap {
   padding-top: 10px;
   border-top: 1px solid var(--rule);
 }
-.prio-bar {
+.dist-bar {
   display: flex;
   height: 7px;
   border-radius: 2px;
@@ -537,11 +540,10 @@ button { font: inherit; color: inherit; }
   background: var(--brocade-deep);
   gap: 2px;
 }
-.prio-seg-0 { background: var(--cinnabar); }
-.prio-seg-1 { background: var(--indigo); }
-.prio-seg-2 { background: var(--s-7); }
-.prio-seg-3 { background: var(--s-5); }
-.prio-legend {
+.dist-seg-l1 { background: var(--indigo); }
+.dist-seg-l2 { background: var(--s-8); }
+.dist-seg-l3 { background: var(--cinnabar); }
+.dist-legend {
   margin-top: 7px;
   display: flex;
   flex-wrap: wrap;
@@ -551,17 +553,17 @@ button { font: inherit; color: inherit; }
   font-size: var(--t-xs);
   color: var(--muted);
 }
-.prio-legend b { font-weight: 600; color: var(--ink-2); }
+.dist-legend b { font-weight: 600; color: var(--ink-2); }
 
 /* ==========================================================================
-   第一幕 · 反相深墨展台：非对称杂志双栏（左主案卷 + 右叠排书目，彻底告别三列均等卡片墙）
+   第一幕 · 反相深墨展台：30 天内截报（左首急主案卷 + 右紧凑横排书目）
    ========================================================================== */
 .urgent-band {
   margin-top: 4px;
   background: var(--inv-bg);
   color: var(--inv-ink);
   border: 1.5px solid var(--s-12);
-  padding: 28px 30px;
+  padding: 26px 30px;
   box-shadow: var(--shadow-md);
   position: relative;
 }
@@ -579,7 +581,7 @@ button { font: inherit; color: inherit; }
   align-items: baseline;
   justify-content: space-between;
   gap: 8px 20px;
-  padding-bottom: 16px;
+  padding-bottom: 14px;
   border-bottom: 1px solid var(--inv-rule-strong);
   position: relative;
   z-index: 1;
@@ -614,12 +616,12 @@ button { font: inherit; color: inherit; }
   color: var(--inv-muted);
 }
 
-/* 非对称编辑双栏：左列大主推（1.08fr）+ 右列横排书目叠层（1fr） */
+/* 非对称编辑双栏：左首急主案卷 + 右紧凑清单栈 */
 .p0-spread {
   display: grid;
-  grid-template-columns: minmax(0, 1.06fr) minmax(0, 1fr);
-  gap: 0 32px;
-  margin-top: 20px;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.14fr);
+  gap: 0 30px;
+  margin-top: 18px;
   position: relative;
   z-index: 1;
 }
@@ -635,23 +637,27 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 10px;
+  gap: 6px 8px;
 }
 .p0-id {
   font-family: var(--mono);
   font-size: var(--t-xs);
   color: var(--inv-muted);
 }
-.badge-fresh-inv {
+
+/* 反相深墨底上的难度标签 */
+.diff-inv {
   display: inline-flex;
   align-items: center;
   padding: 1px 8px;
   border-radius: 2px;
-  background: var(--inv-indigo-bg);
-  color: var(--inv-indigo);
   font-size: var(--t-xs);
   font-weight: 600;
+  white-space: nowrap;
 }
+.diff-inv.l1 { background: var(--inv-indigo-bg); color: var(--inv-indigo); }
+.diff-inv.l2 { border: 1px solid var(--inv-rule-strong); color: var(--inv-ink); }
+.diff-inv.l3 { background: var(--inv-cinnabar-bg); color: var(--inv-cinnabar); }
 
 .p0-countdown {
   display: flex;
@@ -698,9 +704,8 @@ button { font: inherit; color: inherit; }
 .p0-reason {
   margin-top: 12px;
   font-size: var(--t-base);
-  line-height: 1.72;
+  line-height: 1.7;
   color: var(--inv-ink-2);
-  flex: 1;
 }
 .p0-meta-strip {
   margin-top: 14px;
@@ -708,11 +713,12 @@ button { font: inherit; color: inherit; }
   border-top: 1px dashed var(--inv-rule);
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 18px;
+  gap: 6px 16px;
   font-size: var(--t-xs);
   color: var(--inv-muted);
 }
 .p0-meta-strip b { color: var(--inv-ink-2); font-weight: 600; margin-right: 4px; }
+
 .p0-acts {
   margin-top: auto;
   padding-top: 16px;
@@ -757,58 +763,56 @@ button { font: inherit; color: inherit; }
 }
 .link-inv-ext:hover { color: var(--inv-ink); }
 
-/* 右列：线性横排书目栈 */
+/* 右列：紧凑横排书目栈（轻松容纳 5 项且与左列齐平） */
 .p0-stack {
   min-width: 0;
   display: flex;
   flex-direction: column;
 }
-.p0-item {
+.p0-row {
   min-width: 0;
-  padding: 14px 4px 16px;
+  padding: 11px 8px;
   border-bottom: 1px solid var(--inv-rule);
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  gap: 8px 16px;
-  align-items: start;
+  gap: 4px 14px;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 140ms ease;
 }
-.p0-item:first-child { padding-top: 0; }
-.p0-item:last-child { border-bottom: 0; padding-bottom: 0; }
-.p0-item-body { min-width: 0; }
-.p0-item h3 {
-  margin-top: 6px;
+.p0-row:first-child { padding-top: 2px; }
+.p0-row:last-child { border-bottom: 0; padding-bottom: 2px; }
+.p0-row:hover { background: var(--inv-bg-hover); }
+.p0-row-main { min-width: 0; }
+.p0-row h3 {
+  margin-top: 4px;
   font-family: var(--serif);
-  font-size: var(--t-md);
+  font-size: var(--t-base);
   font-weight: 700;
   line-height: 1.4;
   color: var(--inv-ink);
   overflow-wrap: anywhere;
 }
-.p0-item .p0-reason {
-  margin-top: 6px;
+.p0-row-note {
+  margin-top: 2px;
   font-size: var(--t-xs);
-  line-height: 1.65;
+  color: var(--inv-muted);
+  overflow-wrap: anywhere;
 }
-.p0-item-side {
+.p0-row-side {
   text-align: right;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 6px;
+  gap: 2px;
+  white-space: nowrap;
 }
 .p0-mini-days {
   font-family: var(--serif);
-  font-size: var(--t-lg);
+  font-size: var(--t-md);
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1.15;
   color: var(--inv-cinnabar);
-}
-.p0-item-acts {
-  margin-top: 10px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 6px 14px;
 }
 
 /* ==========================================================================
@@ -849,7 +853,7 @@ button { font: inherit; color: inherit; }
 }
 
 /* ==========================================================================
-   第二幕 · 近期可报排期
+   第二幕 · 按难度看当前可报（L1 入门 / L2 进阶 / L3 硬核）
    ========================================================================== */
 .tab-strip {
   display: flex;
@@ -892,7 +896,7 @@ button { font: inherit; color: inherit; }
 .dir-list { border-bottom: 1px solid var(--rule-strong); }
 .dir-row {
   display: grid;
-  grid-template-columns: 60px minmax(0, 1fr) auto;
+  grid-template-columns: 78px minmax(0, 1fr) auto;
   gap: 6px 16px;
   align-items: center;
   padding: 15px 10px;
@@ -905,20 +909,35 @@ button { font: inherit; color: inherit; }
 .dir-row.is-p0 { box-shadow: inset 3px 0 0 var(--cinnabar); }
 .dir-row.is-p1 { box-shadow: inset 2px 0 0 var(--indigo); }
 
+/* 难度等级印记（浅宣底） */
+.dtag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 64px;
+  padding: 2px 8px;
+  border-radius: 2px;
+  font-size: var(--t-xs);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.dtag.l1 { background: var(--indigo-soft); color: var(--indigo); }
+.dtag.l2 { background: var(--brocade); color: var(--ink); border: 1px solid var(--rule-strong); }
+.dtag.l3 { background: var(--cinnabar-soft); color: var(--cinnabar); border: 1px solid var(--cinnabar-line); }
+
 .ptag {
   display: inline-grid;
   place-items: center;
-  min-width: 42px;
-  padding: 2px 7px;
+  min-width: 36px;
+  padding: 1px 6px;
   border-radius: 2px;
   font-family: var(--mono);
   font-size: var(--t-xs);
   font-weight: 700;
-  letter-spacing: 0.05em;
   white-space: nowrap;
 }
 .p-0 { background: var(--cinnabar); color: var(--on-cinnabar); }
-.p-1 { border: 1px solid var(--indigo); color: var(--indigo); background: var(--indigo-soft); }
+.p-1 { border: 1px solid var(--indigo); color: var(--indigo); }
 .p-2 { border: 1px solid var(--rule-strong); color: var(--ink-2); }
 .p-3 { border: 1px solid var(--rule); color: var(--muted); }
 
@@ -988,7 +1007,7 @@ button { font: inherit; color: inherit; }
   line-height: 1.5;
   white-space: nowrap;
 }
-.tag.fresh { color: var(--indigo); background: var(--indigo-soft); font-weight: 600; }
+.tag.track { color: var(--ink-2); background: var(--brocade); font-weight: 600; }
 .tag.listed { color: var(--cinnabar); border: 1px solid var(--cinnabar-line); font-weight: 600; }
 .tag.cat { color: var(--muted); border: 1px solid var(--rule); }
 
@@ -1017,16 +1036,16 @@ button { font: inherit; color: inherit; }
 .rule-fold[open] summary::after { content: "收起"; }
 .rule-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-  gap: 10px 18px;
-  padding: 10px 0 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 12px 20px;
+  padding: 12px 0 14px;
   border-top: 1px solid var(--rule);
   font-size: var(--t-xs);
   color: var(--ink-2);
 }
-.rule-item b { display: block; color: var(--ink); margin-bottom: 2px; }
-.rule-item.r0 b { color: var(--cinnabar); }
+.rule-item b { display: block; color: var(--ink); margin-bottom: 3px; }
 .rule-item.r1 b { color: var(--indigo); }
+.rule-item.r3 b { color: var(--cinnabar); }
 
 .workbench {
   margin-top: 16px;
@@ -1200,7 +1219,7 @@ button { font: inherit; color: inherit; }
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 5px 9px;
+  gap: 5px 8px;
 }
 .cat-id {
   font-family: var(--mono);
@@ -1601,7 +1620,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
   .sort-wrap { justify-content: space-between; }
 
   .dir-row {
-    grid-template-columns: 48px minmax(0, 1fr);
+    grid-template-columns: 70px minmax(0, 1fr);
     gap: 4px 10px;
     align-items: start;
     padding: 14px 6px;
@@ -1672,8 +1691,8 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
   .urgent-band { padding: 20px 14px; }
   .woodblock-folio { padding: 20px 14px; }
   .workbench { padding: 14px 12px; }
-  .p0-item { grid-template-columns: 1fr; }
-  .p0-item-side {
+  .p0-row { grid-template-columns: 1fr; }
+  .p0-row-side {
     flex-direction: row;
     align-items: baseline;
     justify-content: flex-start;
@@ -1705,7 +1724,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     <span class="rail-colophon" aria-hidden="true">启明社 · 竞目</span>
     <nav class="rail-nav" id="rail-nav">
       <a href="#urgent" data-sec="urgent">急报</a>
-      <a href="#soon" data-sec="soon">近期</a>
+      <a href="#soon" data-sec="soon">分级</a>
       <a href="#catalog" data-sec="catalog">全库</a>
       <a href="#sources" data-sec="sources">信源</a>
     </nav>
@@ -1733,7 +1752,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
       <div class="folio-top">
         <span class="folio-org">北京理工大学 · 启明AI社技术部</span>
         <div class="folio-meta">
-          <span>卷一 · 大一体验优先</span>
+          <span>卷一 · 难度与内容分级目录</span>
           <span id="upd-date">每周更新</span>
         </div>
       </div>
@@ -1743,10 +1762,10 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
         <div class="hero-copy">
           <p class="hero-kicker">大学生 AI 竞赛与创作目录</p>
           <h1>AI 竞赛<span class="nowrap">资源库</span></h1>
-          <p class="hero-lead">收录学科竞赛、北京地区、企业平台赛与 AIGC 创作四大赛道。全库默认按「大一新手友好 + 截止紧迫度」编排，<span class="nowrap">每周人工核实官网更新。</span></p>
+          <p class="hero-lead">覆盖学科竞赛、北京地区、企业平台赛与 AIGC 创作，按「难度等级（L1 入门 / L2 进阶 / L3 硬核）」「内容方向（5 大赛道）」与「截稿紧迫度」分级编排，<span class="nowrap">每周人工核实官网更新。</span></p>
           <div class="hero-actions">
-            <button class="btn-ink" id="jump-fresh" type="button">筛选大一可试赛事 ↓</button>
-            <a class="link-subtle" href="#catalog">按关键词与条件检索全库</a>
+            <a class="btn-ink" href="#catalog">按难度与方向检索全库 ↓</a>
+            <button class="link-subtle" id="open-rule-btn" type="button" style="background:none;border:0;border-bottom:1px solid var(--rule-strong);cursor:pointer;">查看难度与方向分级标准</button>
           </div>
         </div>
 
@@ -1756,35 +1775,35 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
             <span id="ledger-ver">实核版</span>
           </div>
           <div class="ledger-grid" id="stats-grid"></div>
-          <div class="prio-bar-wrap">
-            <div class="prio-bar" id="prio-bar" aria-hidden="true"></div>
-            <div class="prio-legend" id="prio-legend"></div>
+          <div class="dist-bar-wrap">
+            <div class="dist-bar" id="diff-bar" aria-hidden="true"></div>
+            <div class="dist-legend" id="diff-legend"></div>
           </div>
         </div>
       </header>
 
-      <!-- 第一幕：反相深墨展台（非对称编辑双栏，左主案卷 + 右横排叠层） -->
+      <!-- 第一幕：反相深墨展台（30 天内截报 · P0 急报） -->
       <section class="urgent-band" id="urgent" data-surface="inverted" aria-labelledby="h-urgent">
         <div class="urgent-head">
           <div class="urgent-title-group">
-            <span class="seal-pill-inv">P0 立刻行动</span>
-            <h2 id="h-urgent">此刻最急 · 大一即可<span class="nowrap">上手</span></h2>
+            <span class="seal-pill-inv">P0 近期截报</span>
+            <h2 id="h-urgent">30 天内截止 · <span class="nowrap">倒计时急报</span></h2>
           </div>
-          <span class="urgent-sub">现在能报 · 30 天内截止 · 点条目直看卷宗详情</span>
+          <span class="urgent-sub">按截稿时间升序 · 标明难度等级与内容方向 · 点击直看卷宗</span>
         </div>
         <div class="p0-spread" id="p0-spread" data-enumerable="p0-urgent"></div>
       </section>
 
-      <!-- 第二幕：近期可报排期 -->
+      <!-- 第二幕：按难度看当前可报 -->
       <section class="sec" id="soon" aria-labelledby="h-soon">
         <div class="sec-head">
           <div class="sec-title-wrap">
             <span class="sec-num">01</span>
-            <h2 id="h-soon">近期可报与<span class="nowrap">重点排期</span></h2>
+            <h2 id="h-soon">当前可报 · 按难度<span class="nowrap">分级浏览</span></h2>
           </div>
-          <span class="sec-sub">按优先级与截止时间升序 · 点击任意一行展开完整卷宗</span>
+          <span class="sec-sub">正在征集与即将开赛条目 · 按难度梯度与截稿日排列</span>
         </div>
-        <div class="tab-strip" id="soon-tabs" role="tablist" aria-label="近期赛事视图"></div>
+        <div class="tab-strip" id="soon-tabs" role="tablist" aria-label="按难度查看可报赛事"></div>
         <div class="dir-list" id="soon-list" data-enumerable="soon-schedule"></div>
       </section>
 
@@ -1795,39 +1814,40 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
             <span class="sec-num">02</span>
             <h2 id="h-catalog">全部比赛<span class="nowrap">书目</span></h2>
           </div>
-          <span class="sec-sub">支持按名称、主办方、赛题关键词、优先级与新手标签组合检索</span>
+          <span class="sec-sub">按难度等级、内容方向、时效状态与赛事大类组合检索</span>
         </div>
 
-        <details class="rule-fold">
-          <summary>查看 P0–P3 优先级评定细则（面向大一体验）</summary>
+        <details class="rule-fold" id="rule-fold">
+          <summary>查看难度等级（L1–L3）、内容方向（5 类）与时效分级标准</summary>
           <div class="rule-grid">
-            <div class="rule-item r0"><b>P0 · 立刻行动</b>现在能报 + 30 天内截止 + 大一可上手，优先体验。</div>
-            <div class="rule-item r1"><b>P1 · 重点推荐</b>现在能报且大一可上手，或 30 天内截止的近期赛。</div>
-            <div class="rule-item"><b>P2 · 组队进阶</b>现在能报但门槛偏高，建议组队或有项目基础参加。</div>
-            <div class="rule-item"><b>P3 · 长期观望</b>本届已收官待下届，或尚未查到最新官方通知。</div>
+            <div class="rule-item r1"><b>L1 入门 · 工具与轻量应用</b>零/低代码可上手，涵盖 AIGC 创作、AI 信息素养、数据可视化与开源社区带基线学习赛。</div>
+            <div class="rule-item"><b>L2 进阶 · 应用与工程实战</b>需编程开发或完整作品落地，涵盖智能体/RAG 开发、企业命题软件赛、黑客松与叙事短片节。</div>
+            <div class="rule-item r3"><b>L3 硬核 · 算法、算力与大擂台</b>深算法优化、超算/算子底层、具身智能硬件控制、研究生专项或国家级高强度双创主赛道。</div>
+            <div class="rule-item"><b>P0–P3 时效分级</b>P0 = 30 天内截报；P1 = 近期在报/即将开赛；P2 = 常年开放平台；P3 = 已收官/待核实。</div>
           </div>
         </details>
 
         <div class="workbench">
           <div class="search-row">
             <div class="search-box">
-              <input id="q" class="search-input" type="search" placeholder="搜索比赛名称、主办方或方向（如 智能体、短片、Kaggle、北理）" aria-label="搜索全部比赛">
+              <input id="q" class="search-input" type="search" placeholder="搜索比赛名称、主办方或赛题关键词（如 智能体、具身、超算、短片、Kaggle）" aria-label="搜索全部比赛">
               <button class="search-clear" id="q-clear" type="button" aria-label="清空搜索" hidden>×</button>
             </div>
             <label class="sort-wrap">
               <span>排序</span>
               <select class="sort-select" id="sort-sel" aria-label="排序方式">
-                <option value="prio">推荐优先级 → 截止</option>
+                <option value="prio">时效优先级 → 截止</option>
+                <option value="diff_asc">难度：L1 入门 → L3 硬核</option>
+                <option value="diff_desc">难度：L3 硬核 → L1 入门</option>
                 <option value="due">截止日期最近优先</option>
-                <option value="fresh">大一新手优先</option>
               </select>
             </label>
           </div>
           <div class="filter-groups">
-            <div class="frow"><span class="flabel">快捷</span><div class="chips" id="f-quick" role="tablist" aria-label="快捷筛选"></div></div>
-            <div class="frow"><span class="flabel">级别</span><div class="chips" id="f-prio" role="tablist" aria-label="优先级筛选"></div></div>
+            <div class="frow"><span class="flabel">难度</span><div class="chips" id="f-diff" role="tablist" aria-label="难度等级筛选"></div></div>
+            <div class="frow"><span class="flabel">方向</span><div class="chips" id="f-track" role="tablist" aria-label="内容方向筛选"></div></div>
+            <div class="frow"><span class="flabel">时效</span><div class="chips" id="f-quick" role="tablist" aria-label="时效筛选"></div></div>
             <div class="frow"><span class="flabel">大类</span><div class="chips" id="f-cat" role="tablist" aria-label="大类筛选"></div></div>
-            <div class="frow"><span class="flabel">状态</span><div class="chips" id="f-st" role="tablist" aria-label="状态筛选"></div></div>
           </div>
         </div>
 
@@ -1875,7 +1895,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
 <!-- 移动端底部悬浮胶囊岛 -->
 <nav class="mob-island" id="mob-island" aria-label="快速跳转">
   <a href="#urgent" data-sec="urgent">急报</a>
-  <a href="#soon" data-sec="soon">近期</a>
+  <a href="#soon" data-sec="soon">分级</a>
   <a href="#catalog" data-sec="catalog">全库</a>
   <a href="#sources" data-sec="sources">信源</a>
 </nav>
@@ -1900,12 +1920,13 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
   var rowById = {};
   rows.forEach(function (r) { rowById[r["编号"]] = r; });
 
+  var DIFFS = ["L1 入门", "L2 进阶", "L3 硬核"];
+  var DIFF_ORDER = { "L1 入门": 1, "L2 进阶": 2, "L3 硬核": 3 };
+  var TRACKS = ["AI应用与智能体", "算法与模型", "AIGC创作", "工程与算力", "综合创新"];
   var CATS = ["学科竞赛", "北京地区", "企业与平台技术赛", "AIGC创作"];
-  var STS = ["征集中", "即将开始", "已结束·待下届", "待核实"];
-  var PRIOS = ["P0", "P1", "P2", "P3"];
   var P_ORDER = { P0: 0, P1: 1, P2: 2, P3: 3 };
 
-  var state = { q: "", quick: "", prio: "", cat: "", st: "", sort: "prio", soonTab: "soon30", srcCat: "" };
+  var state = { q: "", diff: "", track: "", quick: "", cat: "", sort: "prio", soonTab: "all", srcCat: "" };
   var lastTriggerEl = null;
 
   function esc(s) {
@@ -1929,16 +1950,6 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     return '<a href="' + esc(url) + '" target="_blank" rel="noopener">' + esc(m[1]) + "</a>" + esc(m[2]);
   }
 
-  function baseSt(st) {
-    st = String(st || "");
-    if (st.indexOf("征集中") === 0) return "征集中";
-    if (st.indexOf("即将开始") === 0) return "即将开始";
-    if (st.indexOf("待核实") === 0) return "待核实";
-    if (st.indexOf("已结束") === 0 || st.indexOf("已截止") >= 0) return "已结束·待下届";
-    if (st.indexOf("进行中") === 0) return "即将开始";
-    return st;
-  }
-
   function isHot(r) {
     var s = String(r["当前状态"] || "");
     return s.indexOf("征集中") === 0 || s.indexOf("即将开始") === 0;
@@ -1955,6 +1966,22 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     return Math.ceil((t - Date.now()) / 86400000);
   }
 
+  function diffClass(d) {
+    if (String(d || "").indexOf("L1") === 0) return "l1";
+    if (String(d || "").indexOf("L3") === 0) return "l3";
+    return "l2";
+  }
+
+  function dtag(d) {
+    if (!d) return "";
+    return '<span class="dtag ' + diffClass(d) + '">' + esc(d) + "</span>";
+  }
+
+  function diffInv(d) {
+    if (!d) return "";
+    return '<span class="diff-inv ' + diffClass(d) + '">' + esc(d) + "</span>";
+  }
+
   function ptag(p) {
     p = String(p || "");
     if (!/^P[0-3]$/.test(p)) return "";
@@ -1968,20 +1995,25 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
       var py = P_ORDER[y["推荐优先级"]] !== undefined ? P_ORDER[y["推荐优先级"]] : 9;
       var dx = x["截止日期"] || "9999-12-31";
       var dy = y["截止日期"] || "9999-12-31";
-      var fx = x["新手友好"] === "是" ? 0 : 1;
-      var fy = y["新手友好"] === "是" ? 0 : 1;
+      var lx = DIFF_ORDER[x["难度等级"]] || 2;
+      var ly = DIFF_ORDER[y["难度等级"]] || 2;
       if (mode === "due") {
         var hx = isHot(x) ? 0 : 1, hy = isHot(y) ? 0 : 1;
         if (hx !== hy) return hx - hy;
         if (dx !== dy) return dx < dy ? -1 : 1;
         if (px !== py) return px - py;
-      } else if (mode === "fresh") {
-        if (fx !== fy) return fx - fy;
+      } else if (mode === "diff_asc") {
+        if (lx !== ly) return lx - ly;
+        if (px !== py) return px - py;
+        if (dx !== dy) return dx < dy ? -1 : 1;
+      } else if (mode === "diff_desc") {
+        if (lx !== ly) return ly - lx;
         if (px !== py) return px - py;
         if (dx !== dy) return dx < dy ? -1 : 1;
       } else {
         if (px !== py) return px - py;
         if (dx !== dy) return dx < dy ? -1 : 1;
+        if (lx !== ly) return lx - ly;
       }
       return String(x["编号"]).localeCompare(String(y["编号"]));
     });
@@ -2000,45 +2032,46 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
            '<div class="due-left' + (soon ? " is-soon" : "") + '">' + leftText + "</div>";
   }
 
-  /* ── 1. 首屏统计与比例条 ── */
+  /* ── 1. 首屏统计与难度构成条 ── */
   var hotRows = rows.filter(isHot);
-  var p0Rows = sortList(hotRows.filter(function (r) { return r["推荐优先级"] === "P0"; }), "prio");
-  var soon30Rows = sortList(hotRows.filter(function (r) {
-    var d = daysLeft(r["截止日期"]);
-    return d !== null && d >= 0 && d <= 30;
-  }), "due");
-  var freshHotRows = sortList(hotRows.filter(function (r) { return r["新手友好"] === "是"; }), "prio");
-  var freshTotal = rows.filter(function (r) { return r["新手友好"] === "是"; }).length;
+  var p0Rows = sortList(hotRows.filter(function (r) { return r["推荐优先级"] === "P0"; }), "due");
+  var listedCount = rows.filter(isListed).length;
 
-  var pCounts = { P0: 0, P1: 0, P2: 0, P3: 0 };
-  rows.forEach(function (r) { if (pCounts[r["推荐优先级"]] !== undefined) pCounts[r["推荐优先级"]]++; });
+  var dCounts = { "L1 入门": 0, "L2 进阶": 0, "L3 硬核": 0 };
+  rows.forEach(function (r) { if (dCounts[r["难度等级"]] !== undefined) dCounts[r["难度等级"]]++; });
 
   if (D.updated) {
     document.getElementById("upd-date").innerHTML = "更新于 <b>" + esc(D.updated) + "</b>";
     document.getElementById("ledger-ver").textContent = D.updated;
   }
-  document.getElementById("jump-fresh").textContent = "筛选大一可试赛事（" + freshTotal + " 项）↓";
 
   var statCards = [
     { k: "收录比赛总数", v: rows.length, cls: "" },
-    { k: "现在能报 / 即将开始", v: hotRows.length, cls: "" },
-    { k: "P0 立刻行动", v: p0Rows.length, cls: "is-hi" },
-    { k: "30 天内截止", v: soon30Rows.length, cls: "is-fresh" }
+    { k: "现在能报 / 即将开赛", v: hotRows.length, cls: "" },
+    { k: "30 天内截报（P0）", v: p0Rows.length, cls: "is-hi" },
+    { k: "国赛在榜赛事", v: listedCount, cls: "is-indigo" }
   ];
   document.getElementById("stats-grid").innerHTML = statCards.map(function (s) {
     return '<div class="stat-cell ' + s.cls + '"><span class="k">' + esc(s.k) + '</span><span class="v">' + s.v + "</span></div>";
   }).join("");
 
   var totalSafe = Math.max(rows.length, 1);
-  document.getElementById("prio-bar").innerHTML = PRIOS.map(function (p, i) {
-    var pct = (pCounts[p] / totalSafe * 100).toFixed(2);
-    return '<span class="prio-seg-' + i + '" style="width:' + pct + '%"></span>';
-  }).join("");
-  document.getElementById("prio-legend").innerHTML = PRIOS.map(function (p) {
-    return "<span>" + p + " <b>" + pCounts[p] + "</b></span>";
-  }).join("");
+  document.getElementById("diff-bar").innerHTML =
+    '<span class="dist-seg-l1" style="width:' + (dCounts["L1 入门"] / totalSafe * 100).toFixed(2) + '%"></span>' +
+    '<span class="dist-seg-l2" style="width:' + (dCounts["L2 进阶"] / totalSafe * 100).toFixed(2) + '%"></span>' +
+    '<span class="dist-seg-l3" style="width:' + (dCounts["L3 硬核"] / totalSafe * 100).toFixed(2) + '%"></span>';
+  document.getElementById("diff-legend").innerHTML =
+    '<span>L1 入门 <b>' + dCounts["L1 入门"] + '</b></span>' +
+    '<span>L2 进阶 <b>' + dCounts["L2 进阶"] + '</b></span>' +
+    '<span>L3 硬核 <b>' + dCounts["L3 硬核"] + '</b></span>';
 
-  /* ── 2. 第一幕：深墨 P0 非对称编辑双栏 ── */
+  document.getElementById("open-rule-btn").addEventListener("click", function () {
+    var fold = document.getElementById("rule-fold");
+    fold.open = true;
+    fold.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+
+  /* ── 2. 第一幕：深墨 30 天内截报（左首急主案卷 + 右紧凑清单栈） ── */
   var p0Spread = document.getElementById("p0-spread");
   if (p0Rows.length) {
     var lead = p0Rows[0];
@@ -2048,19 +2081,18 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     var leadExt = extractUrl(lead["入口"]);
 
     var leadHtml = '<article class="p0-feature">' +
-      '<div class="p0-feature-kicker"><span class="p0-id">' + esc(lead["编号"]) + " · 首推案卷</span>" +
-      (lead["新手友好"] === "是" ? '<span class="badge-fresh-inv">大一可试</span>' : "") +
-      '<span class="p0-id">' + esc(lead["大类"]) + "</span></div>" +
+      '<div class="p0-feature-kicker"><span class="p0-id">' + esc(lead["编号"]) + " · 最近截报</span>" +
+      diffInv(lead["难度等级"]) +
+      '<span class="p0-id">' + esc(lead["内容方向"]) + "</span></div>" +
       '<div class="p0-countdown"><span><span class="p0-days">' + esc(leadDayStr) + "</span>" +
       ((leadD !== null && leadD > 0) ? '<span class="p0-days-unit">天</span>' : "") + '</span>' +
       '<span class="p0-dl">截止 ' + esc(lead["截止日期"] || "见官网") + " · " + esc(lead["当前状态"]) + "</span></div>" +
       "<h3>" + esc(lead["名称"]) + "</h3>" +
-      '<p class="p0-org">' + esc(lead["主办/平台"]) + "</p>" +
+      '<p class="p0-org">' + esc(lead["主办/平台"]) + (isListed(lead) ? " · 国赛在榜" : "") + "</p>" +
       '<p class="p0-reason">' + esc(lead["推荐理由"] || lead["AI相关内容"]) + "</p>" +
       '<div class="p0-meta-strip">' +
       (lead["参赛对象"] ? "<span><b>对象</b>" + esc(lead["参赛对象"]) + "</span>" : "") +
       (lead["组队"] ? "<span><b>组队</b>" + esc(lead["组队"]) + "</span>" : "") +
-      (lead["适合谁"] ? "<span><b>适合</b>" + esc(lead["适合谁"]) + "</span>" : "") +
       "</div>" +
       '<div class="p0-acts">' +
       '<button class="btn-inv-detail" type="button" data-open-id="' + esc(lead["编号"]) + '">展开卷宗详情</button>' +
@@ -2070,35 +2102,35 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     var stackHtml = '<div class="p0-stack">' + rest.map(function (r) {
       var d = daysLeft(r["截止日期"]);
       var ds = d === null ? "待定" : (d <= 0 ? "今日" : d + " 天");
-      var ext = extractUrl(r["入口"]);
-      return '<article class="p0-item">' +
-        '<div class="p0-item-body">' +
+      return '<article class="p0-row" tabindex="0" role="button" data-open-id="' + esc(r["编号"]) + '" aria-label="查看 ' + esc(r["名称"]) + ' 详情">' +
+        '<div class="p0-row-main">' +
         '<div class="p0-feature-kicker"><span class="p0-id">' + esc(r["编号"]) + "</span>" +
-        (r["新手友好"] === "是" ? '<span class="badge-fresh-inv">大一可试</span>' : "") +
-        '<span class="p0-id">' + esc(r["大类"]) + "</span></div>" +
+        diffInv(r["难度等级"]) +
+        '<span class="p0-id">' + esc(r["内容方向"]) + "</span></div>" +
         "<h3>" + esc(r["名称"]) + "</h3>" +
-        '<p class="p0-org">' + esc(r["主办/平台"]) + "</p>" +
-        '<p class="p0-reason">' + esc(r["推荐理由"] || r["AI相关内容"]) + "</p>" +
-        '<div class="p0-item-acts">' +
-        '<button class="btn-inv-detail" type="button" data-open-id="' + esc(r["编号"]) + '">卷宗详情</button>' +
-        (ext ? '<a class="link-inv-ext" href="' + esc(ext) + '" target="_blank" rel="noopener">官网入口 ↗</a>' : "") +
-        "</div></div>" +
-        '<div class="p0-item-side"><span class="p0-mini-days">' + esc(ds) + '</span>' +
+        '<p class="p0-row-note">' + esc(r["推荐理由"] || r["主办/平台"]) + "</p>" +
+        "</div>" +
+        '<div class="p0-row-side"><span class="p0-mini-days">' + esc(ds) + '</span>' +
         '<span class="p0-dl">' + esc(r["截止日期"] || "见官网") + "</span></div>" +
         "</article>";
     }).join("") + "</div>";
 
     p0Spread.innerHTML = leadHtml + stackHtml;
   } else {
-    p0Spread.innerHTML = '<p class="urgent-sub">本期暂无 P0 紧急条目，请浏览下方近期可报排期。</p>';
+    p0Spread.innerHTML = '<p class="urgent-sub">本期暂无 30 天内截报条目，请浏览下方分级目录。</p>';
   }
 
-  /* ── 3. 第二幕：近期可报排期 ── */
+  /* ── 3. 第二幕：按难度查看当前可报 ── */
+  var hotL1 = sortList(hotRows.filter(function (r) { return r["难度等级"] === "L1 入门"; }), "prio");
+  var hotL2 = sortList(hotRows.filter(function (r) { return r["难度等级"] === "L2 进阶"; }), "prio");
+  var hotL3 = sortList(hotRows.filter(function (r) { return r["难度等级"] === "L3 硬核"; }), "prio");
   var soonDefs = [
-    { key: "soon30", label: "30 天内截止", list: soon30Rows },
-    { key: "freshHot", label: "大一可试 · 可报", list: freshHotRows },
-    { key: "allHot", label: "全部现在能报", list: sortList(hotRows, "prio") }
+    { key: "l1", label: "L1 入门", list: hotL1 },
+    { key: "l2", label: "L2 进阶", list: hotL2 },
+    { key: "l3", label: "L3 硬核", list: hotL3 },
+    { key: "all", label: "全部当前可报", list: sortList(hotRows, "prio") }
   ];
+  state.soonTab = "l1";
   var soonTabsEl = document.getElementById("soon-tabs");
   soonTabsEl.innerHTML = soonDefs.map(function (t) {
     return '<button class="tab-btn" type="button" role="tab" data-soon="' + t.key + '">' +
@@ -2114,16 +2146,16 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
       var p = String(r["推荐优先级"] || "");
       var pCls = p === "P0" ? " is-p0" : (p === "P1" ? " is-p1" : "");
       return '<div class="dir-row' + pCls + '" tabindex="0" role="button" data-open-id="' + esc(r["编号"]) + '" aria-label="查看 ' + esc(r["名称"]) + ' 详情">' +
-        "<div>" + ptag(p) + "</div>" +
+        "<div>" + dtag(r["难度等级"]) + "</div>" +
         '<div class="dir-main"><div class="dir-title-line"><span class="dir-title">' + esc(r["名称"]) + "</span>" +
-        (r["新手友好"] === "是" ? '<span class="tag fresh">大一可试</span>' : "") +
+        '<span class="tag track">' + esc(r["内容方向"]) + "</span>" +
         (isListed(r) ? '<span class="tag listed">在榜</span>' : "") +
         "</div>" +
         '<div class="dir-meta">' + esc(r["主办/平台"]) + " · " + esc(r["当前状态"]) + "</div>" +
         (r["推荐理由"] ? '<div class="dir-reason">' + esc(r["推荐理由"]) + "</div>" : "") +
         "</div>" +
         '<div class="dir-right">' + dueHtml(r) + '<span class="dir-cue">卷宗详览 →</span></div></div>';
-    }).join("") || '<div class="empty-state">当前视图下暂无条目</div>';
+    }).join("") || '<div class="empty-state">当前难度下暂无在报条目</div>';
   }
   soonTabsEl.addEventListener("click", function (e) {
     var b = e.target.closest("button");
@@ -2158,22 +2190,16 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
   }
 
   var painters = [
+    initChipGroup("f-diff", "diff", [["", "全部"]].concat(DIFFS.map(function (d) { return [d, d]; }))),
+    initChipGroup("f-track", "track", [["", "全部"]].concat(TRACKS.map(function (t) { return [t, t]; }))),
     initChipGroup("f-quick", "quick", [
       ["", "全部"],
-      ["fresh", "大一新手友好"],
-      ["soon", "30 天内截止"],
+      ["p0", "30 天内截报"],
       ["hot", "现在能报"],
-      ["listed", "国赛在榜"]
+      ["listed", "国赛在榜"],
+      ["ended", "已收官 / 待核实"]
     ]),
-    initChipGroup("f-prio", "prio", [
-      ["", "全部"],
-      ["P0", "P0 立刻行动"],
-      ["P1", "P1 推荐"],
-      ["P2", "P2 组队进阶"],
-      ["P3", "P3 观望"]
-    ]),
-    initChipGroup("f-cat", "cat", [["", "全部"]].concat(CATS.map(function (c) { return [c, c]; }))),
-    initChipGroup("f-st", "st", [["", "全部"]].concat(STS.map(function (s) { return [s, s]; })))
+    initChipGroup("f-cat", "cat", [["", "全部"]].concat(CATS.map(function (c) { return [c, c]; })))
   ];
 
   var qInput = document.getElementById("q");
@@ -2198,37 +2224,26 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     renderCatalog();
   });
   resetBtn.addEventListener("click", function () {
-    state.q = ""; state.quick = ""; state.prio = ""; state.cat = ""; state.st = "";
+    state.q = ""; state.diff = ""; state.track = ""; state.quick = ""; state.cat = "";
     qInput.value = ""; qClear.hidden = true;
     painters.forEach(function (fn) { fn(); });
     renderCatalog();
   });
 
-  document.getElementById("jump-fresh").addEventListener("click", function () {
-    state.quick = "fresh";
-    state.prio = ""; state.cat = ""; state.st = "";
-    painters.forEach(function (fn) { fn(); });
-    renderCatalog();
-    document.getElementById("catalog").scrollIntoView({ behavior: "smooth" });
-  });
-
   function renderCatalog() {
-    var hasFilter = Boolean(state.q || state.quick || state.prio || state.cat || state.st);
+    var hasFilter = Boolean(state.q || state.diff || state.track || state.quick || state.cat);
     resetBtn.hidden = !hasFilter;
 
     var out = sortList(rows, state.sort).filter(function (r) {
-      if (state.prio && r["推荐优先级"] !== state.prio) return false;
+      if (state.diff && r["难度等级"] !== state.diff) return false;
+      if (state.track && r["内容方向"] !== state.track) return false;
       if (state.cat && r["大类"] !== state.cat) return false;
-      if (state.st && baseSt(r["当前状态"]) !== state.st) return false;
-      if (state.quick === "fresh" && r["新手友好"] !== "是") return false;
-      if (state.quick === "soon") {
-        var d = daysLeft(r["截止日期"]);
-        if (d === null || d < 0 || d > 30) return false;
-      }
+      if (state.quick === "p0" && r["推荐优先级"] !== "P0") return false;
       if (state.quick === "hot" && !isHot(r)) return false;
       if (state.quick === "listed" && !isListed(r)) return false;
+      if (state.quick === "ended" && isHot(r)) return false;
       if (state.q) {
-        var hay = [r["编号"], r["名称"], r["主办/平台"], r["AI相关内容"], r["参赛对象"], r["备注"], r["适合谁"], r["推荐理由"]].join(" ").toLowerCase();
+        var hay = [r["编号"], r["名称"], r["主办/平台"], r["难度等级"], r["内容方向"], r["AI相关内容"], r["参赛对象"], r["备注"], r["推荐理由"]].join(" ").toLowerCase();
         if (hay.indexOf(state.q) < 0) return false;
       }
       return true;
@@ -2241,9 +2256,10 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
       var ext = extractUrl(r["入口"]);
       return '<article class="cat-entry' + pCls + '" id="' + esc(r["编号"]) + '" data-open-id="' + esc(r["编号"]) + '">' +
         '<div class="cat-body">' +
-        '<div class="cat-head"><span class="cat-id">' + esc(r["编号"]) + "</span>" + ptag(p) +
+        '<div class="cat-head"><span class="cat-id">' + esc(r["编号"]) + "</span>" +
+        dtag(r["难度等级"]) +
         '<h3 class="cat-name">' + esc(r["名称"]) + "</h3>" +
-        (r["新手友好"] === "是" ? '<span class="tag fresh">大一可试</span>' : "") +
+        '<span class="tag track">' + esc(r["内容方向"]) + "</span>" +
         (isListed(r) ? '<span class="tag listed">在榜</span>' : "") +
         '<span class="tag cat">' + esc(r["大类"]) + "</span></div>" +
         '<div class="cat-sub"><span>' + esc(r["主办/平台"]) + '</span><span class="cat-status">' + esc(r["当前状态"]) + "</span></div>" +
@@ -2312,10 +2328,11 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     var srcUrl = /^https?:\/\//.test(r["来源"] || "") ? r["来源"] : "";
 
     document.getElementById("drawer-badges").innerHTML =
-      '<span class="cat-id">' + esc(r["编号"]) + "</span>" + ptag(p) +
-      (r["新手友好"] === "是" ? '<span class="tag fresh">大一可试</span>' : "") +
-      (isListed(r) ? '<span class="tag listed">在榜</span>' : "") +
-      '<span class="tag cat">' + esc(r["大类"]) + "</span>";
+      '<span class="cat-id">' + esc(r["编号"]) + "</span>" +
+      dtag(r["难度等级"]) +
+      '<span class="tag track">' + esc(r["内容方向"]) + "</span>" +
+      ptag(p) +
+      (isListed(r) ? '<span class="tag listed">在榜</span>' : "");
 
     var dueHeadline = r["截止日期"]
       ? (d === null ? r["截止日期"] : (d < 0 ? "已截止" : (d === 0 ? "今天截止" : "还剩 " + d + " 天")))
@@ -2323,11 +2340,14 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
     var dueSub = r["截止日期"] ? "截止日期 " + esc(r["截止日期"]) : esc(r["往年时间"] || "请以官网通知为准");
 
     var metaRows = [
+      ["难度等级", r["难度等级"]],
+      ["内容方向", r["内容方向"]],
+      ["赛事大类", r["大类"]],
       ["当前状态", r["当前状态"]],
       ["参赛对象", r["参赛对象"]],
       ["组队方式", r["组队"]],
       ["往年时间", r["往年时间"]],
-      ["适合人群", r["适合谁"]],
+      ["适合方向", r["适合谁"]],
       ["榜单情况", r["在榜"]],
       ["官方入口", r["入口"], true],
       ["核实记录", r["核实"]],
@@ -2339,7 +2359,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
       '<h2 class="drawer-title" id="drawer-title">' + esc(r["名称"]) + "</h2>" +
       '<p class="drawer-org">' + esc(r["主办/平台"]) + "</p>" +
       '<div class="drawer-due-strip"><span class="d-num">' + dueHeadline + '</span><span class="d-meta">' + dueSub + "</span></div>" +
-      (r["推荐理由"] ? '<div class="drawer-reason"><small>启明推荐理由</small>' + esc(r["推荐理由"]) + "</div>" : "") +
+      (r["推荐理由"] ? '<div class="drawer-reason"><small>赛情要点</small>' + esc(r["推荐理由"]) + "</div>" : "") +
       '<h3 class="drawer-sec-h">AI 赛题与核心内容</h3>' +
       '<p class="drawer-ai">' + esc(r["AI相关内容"] || "暂无详细说明，请查阅官方通知。") + "</p>" +
       '<h3 class="drawer-sec-h">卷宗要素</h3>' +
@@ -2412,7 +2432,7 @@ body.has-drawer .mob-island { opacity: 0; pointer-events: none; }
   });
 
   document.addEventListener("keydown", function (e) {
-    if ((e.key === "Enter" || e.key === " ") && e.target.matches(".dir-row[data-open-id]")) {
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("[data-open-id]")) {
       e.preventDefault();
       openDrawer(e.target.getAttribute("data-open-id"), e.target);
     }
